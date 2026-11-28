@@ -6,7 +6,7 @@
 <title>DH DOT EDITOR</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
 :root{--bg:#e8ecf0;--panel:#fff;--ink:#131c26;--sub:#596774;--line:#c5cfd8;--acc:#0b5fff;--accbg:#e3ecff;--onacc:#fff;--paper:#fff;--cell:#f0f3f6;--gmin:#d6dbe0;--gmaj:#98a2ab;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f151b;--panel:#182029;--ink:#e8eef3;--sub:#93a3b1;--line:#2c3945;--acc:#6ea2ff;--accbg:#1b2b49;--onacc:#0a111b;--cell:#222d38}}
@@ -30,7 +30,25 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans KR
 .tab{font:inherit;font-weight:500;font-size:14px;color:var(--sub);background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px 9px;cursor:pointer;white-space:nowrap}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected=true]{color:var(--ink);font-weight:700;border-bottom-color:var(--acc)}
-@media(max-width:640px){.tabs{margin-left:0;width:100%}.tab{flex:1;text-align:center;padding-inline:6px}}
+@media(max-width:640px){.tabs{margin-left:0;width:100%}.tab{flex:1 0 auto;text-align:center;padding-inline:10px}}
+
+/* 모바일: 탭 대신 메뉴 */
+.menu-btn,.mnav{display:none}
+@media(max-width:860px){
+.tabs{display:none}
+.top-in{flex-wrap:nowrap;align-items:center;padding:8px 16px;gap:12px}
+.brand{padding:0;min-width:0}
+.brand h1{font-size:17px;white-space:nowrap}
+.menu-btn{display:inline-flex;align-items:center;gap:8px;margin-left:auto;min-height:44px;max-width:60%;padding:0 12px 0 14px;font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.menu-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu-btn svg{flex:none}
+.menu-btn[aria-expanded=true]{border-color:var(--acc);background:var(--accbg)}
+.mnav{position:absolute;left:0;right:0;top:100%;display:block;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.18);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 80px);overflow-y:auto}
+.mi{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;padding:0 20px;font:inherit;font-size:16px;font-weight:500;text-align:left;color:var(--ink);background:none;border:0;border-left:4px solid transparent;cursor:pointer}
+.mi:hover{background:var(--cell)}
+.mi[aria-current=page]{font-weight:700;color:var(--acc);background:var(--accbg);border-left-color:var(--acc)}
+.mi[aria-current=page]::after{content:"✓";font-weight:700}
+}
 
 main{max-width:1100px;margin:0 auto;padding:18px 16px 56px}
 .pane{display:grid;gap:14px}
@@ -111,6 +129,191 @@ canvas{display:block}
 #toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;max-width:min(520px,92vw);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
+#pane-hist{--hm:6mm;--blue:#0a54a4;--ink:#404040;--tint:#eaf1f9;--sub:#5a5a5a}
+#pane-hist{margin:0}
+#pane-hist{font-family:'Noto Sans KR','Malgun Gothic',sans-serif;color:var(--ink);background:#e6e9ee;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#pane-hist .app{display:flex;gap:20px;padding:16px;height:100vh}
+#pane-hist .ui{flex:1 1 520px;min-width:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+#pane-hist .forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start}
+@media (max-width:480px){#pane-hist .forms{grid-template-columns:1fr}}
+#pane-hist .ui h1{margin:0;font-size:20px;color:var(--blue)}
+#pane-hist .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#pane-hist button{font:inherit;font-size:14px;font-weight:700;padding:10px 16px;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:6px;cursor:pointer}
+#pane-hist button.main{background:var(--blue);border-color:var(--blue);color:#fff}
+#pane-hist .mg{font-size:13px;display:flex;align-items:center;gap:6px}
+#pane-hist .mg input{width:60px}
+#pane-hist fieldset{margin:0;min-width:0;border:1px solid #b9c2cf;background:#fff;border-radius:8px;padding:2px 8px 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px}
+#pane-hist legend{font-weight:700;color:var(--blue);padding:0 6px}
+#pane-hist label{font-size:11px;display:flex;flex-direction:column;gap:2px;color:var(--sub);min-width:0}
+#pane-hist label.w{grid-column:1/-1}
+#pane-hist input,#pane-hist textarea{font:inherit;font-size:13px;color:var(--ink);padding:5px 7px;border:1px solid #9aa6b6;border-radius:5px;width:100%}
+#pane-hist input:focus,#pane-hist textarea:focus{outline:2px solid var(--blue);outline-offset:0}
+#pane-hist .pvw{flex:1 1 0;min-width:0;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
+#pane-hist .pv{flex:none;overflow:hidden}
+#pane-hist .sheet{transform-origin:top left}
+@media (max-width:1000px){#pane-hist .app{display:block;height:auto}
+#pane-hist .ui{overflow:visible}
+#pane-hist .pvw{margin-top:16px}}
+#pane-hist .sheet{width:210mm;height:297mm;background:#fff;display:grid;grid-template-columns:105mm 105mm;grid-template-rows:148.5mm 148.5mm;position:relative;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.25)}
+#pane-hist .cell{padding:var(--hm);display:flex}
+#pane-hist .hcard{flex:1;min-width:0;border:.35mm solid var(--ink);border-top:2mm solid var(--blue);padding:4mm;display:flex;flex-direction:column;gap:3mm;overflow:hidden;background:#fff}
+#pane-hist .logos{height:10mm;display:flex;justify-content:space-between;align-items:center}
+#pane-hist .logos img{max-height:9mm;max-width:38mm;object-fit:contain}
+#pane-hist .logos img.dh{height:6.75mm;width:auto;max-width:28.5mm}
+#pane-hist .ttl{height:13mm;border-bottom:.5mm solid var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:1.5mm}
+#pane-hist .ttl small{font-size:5.5pt;letter-spacing:.2em;color:var(--blue);font-weight:700}
+#pane-hist .ttl b{font-size:17pt;font-weight:900;line-height:1.15}
+#pane-hist .tb{border:.4mm solid var(--ink)}
+#pane-hist .r{display:flex;height:14mm;border-bottom:.25mm solid var(--ink)}
+#pane-hist .r:last-child{border-bottom:0}
+#pane-hist .l{width:25mm;flex:none;background:var(--tint);border-right:.4mm solid var(--ink);padding:0 2.5mm;display:flex;flex-direction:column;justify-content:center}
+#pane-hist .l b{font-size:9pt}
+#pane-hist .l i{font-size:5pt;font-style:normal;color:var(--sub);letter-spacing:.06em}
+#pane-hist .v{flex:1;min-width:0;display:flex;align-items:center;padding:0 3mm;font-size:11pt;font-weight:700;line-height:1.2;word-break:break-all}
+#pane-hist .nt{flex:1;min-height:0;border:.4mm solid var(--ink);display:flex;flex-direction:column}
+#pane-hist .nh{background:var(--tint);border-bottom:.25mm solid var(--ink);padding:1mm 2.5mm;font-size:7.5pt;font-weight:700}
+#pane-hist .nh i{font-size:5pt;font-style:normal;font-weight:500;color:var(--sub);margin-left:2mm;letter-spacing:.1em}
+#pane-hist .nb{padding:1.5mm 2.5mm;font-size:8pt;white-space:pre-wrap;overflow:hidden}
+#pane-hist .tk{position:absolute;background:#888}
+#pane-hist .tk.v1{left:105mm;width:.2mm;height:3mm}
+#pane-hist .tk.h1{top:148.5mm;height:.2mm;width:3mm}
+@media print{#pane-hist{height:auto;background:#fff}
+#pane-hist .app{display:block;padding:0;height:1px;overflow:visible}
+#pane-hist .ui{display:none}
+#pane-hist .pvw,#pane-hist .pv{display:block;position:static;width:auto!important;height:0!important;overflow:visible}
+#pane-hist .sheet{position:fixed!important;top:0;left:0;transform:none!important;box-shadow:none}
+#pane-hist .cell,#pane-hist .hcard{break-inside:avoid}}
+#pane-stock{--blue:#0a54a4;--ink:#404040;--tint:#eaf1f9;--sub:#5a5a5a;--line:#d5dce6}
+#pane-stock{margin:0}
+#pane-stock{font-family:'Noto Sans KR','Malgun Gothic',sans-serif;color:var(--ink);background:#e6e9ee;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#pane-stock button,#pane-stock input{font:inherit;color:var(--ink)}
+#pane-stock button{cursor:pointer}
+#pane-stock .app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+#pane-stock .s-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px 16px}
+#pane-stock .s-top h1{margin:0;font-size:20px;color:var(--blue);margin-right:auto}
+#pane-stock .dtl{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub)}
+#pane-stock .dtl input{padding:6px 8px;border:1px solid #9aa6b6;border-radius:6px;font-size:14px;background:#fff}
+#pane-stock .btns{display:flex;gap:6px}
+#pane-stock .btns button{padding:8px 14px;font-size:14px;font-weight:700;border:1px solid var(--ink);background:#fff;border-radius:6px}
+#pane-stock .btns .pri{background:var(--blue);border-color:var(--blue);color:#fff}
+#pane-stock .s-tabs{display:none;padding:0 16px 8px;gap:6px}
+#pane-stock .s-tabs button{flex:1;padding:9px;font-size:15px;font-weight:700;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:6px}
+#pane-stock .s-tabs button.on{background:var(--blue);color:#fff}
+#pane-stock .panes{flex:1;min-height:0;display:flex;gap:16px;padding:0 16px 16px}
+#pane-stock .ed{flex:1 1 600px;min-width:0;overflow:auto;background:#fff;border:1px solid #b9c2cf;border-radius:8px;position:relative}
+#pane-stock .pvw{flex:1 1 0;min-width:0;overflow:auto}
+#pane-stock .pv{margin:0 auto;overflow:hidden}
+#pane-stock .gh,#pane-stock .rw{display:grid;grid-template-columns:30px minmax(120px,1.4fr) 78px 78px 88px minmax(100px,1fr) 30px;gap:6px;align-items:center;padding:5px 10px}
+#pane-stock .gh{border-left:4px solid transparent;position:sticky;top:0;z-index:2;background:var(--tint);font-size:12px;font-weight:700;border-bottom:1px solid var(--line);text-align:center}
+#pane-stock .rw{border-bottom:1px solid var(--line);border-left:4px solid var(--kc,transparent)}
+#pane-stock .rw:focus-within{background:#f3f8fe}
+#pane-stock .no{text-align:center;font-size:12px;color:var(--sub)}
+#pane-stock .rw input{width:100%;min-width:0;padding:8px;border:1px solid #c3ccd8;border-radius:5px;font-size:14px;background:#fff}
+#pane-stock .rw input:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+#pane-stock .rw .m{font-weight:700}
+#pane-stock .rw .q{text-align:center;font-weight:900;font-size:15px}
+#pane-stock .cy{width:100%;padding:8px 2px;font-size:13px;font-weight:700;border:1px solid var(--blue);background:var(--tint);color:var(--blue);border-radius:5px;white-space:nowrap}
+#pane-stock .cy.cp{border-color:var(--pc,var(--blue));background:var(--pb,var(--tint));color:var(--pc,var(--blue))}
+#pane-stock .cy.cc{border-color:var(--kc,var(--blue));background:var(--kb,var(--tint));color:var(--kc,var(--blue))}
+#pane-stock .cy.e{border:1px dashed #aab4c2;background:#fff;color:#8793a3;font-weight:500}
+#pane-stock .p1{--pc:#c0262d;--pb:#fde8e8}
+#pane-stock .p2{--pc:#8a6a00;--pb:#fff3bf}
+#pane-stock .p3{--pc:#3f7d1f;--pb:#e6f5d6}
+#pane-stock .p4{--pc:#475569;--pb:#e5e9ef}
+#pane-stock .k0{--kc:#0a54a4;--kb:#e3eefa}
+#pane-stock .k1{--kc:#b45309;--kb:#fdeed9}
+#pane-stock .k2{--kc:#0f766e;--kb:#dcf3ee}
+#pane-stock .k3{--kc:#6d28d9;--kb:#ece6fb}
+#pane-stock .rw input[readonly]{background:#f6f8fb;border-color:#dde3ec;cursor:pointer}
+#pane-stock .x{border:0;background:none;font-size:16px;color:#8793a3;padding:4px}
+#pane-stock .ar{position:sticky;bottom:0;display:flex;justify-content:flex-end;padding:8px 10px;background:#fff;border-top:1px solid var(--line)}
+#pane-stock .add{padding:8px 20px;font-size:14px;font-weight:700;border:0;background:var(--blue);color:#fff;border-radius:6px}
+#pane-stock .pages{width:210mm;display:flex;flex-direction:column;gap:16px;transform-origin:top left}
+#pane-stock .sheet{width:210mm;height:288mm;flex:none;background:#fff;padding:12mm 12mm 0;box-shadow:0 2px 14px rgba(0,0,0,.25);overflow:hidden;position:relative}
+#pane-stock .stop{height:2mm;background:var(--blue);margin-bottom:5mm}
+#pane-stock .hd1{display:flex;justify-content:space-between;align-items:flex-end;height:12mm}
+#pane-stock .hd1 img{height:9mm;width:auto}
+#pane-stock .dt{font-size:10pt;font-weight:700;border-bottom:.4mm solid var(--ink);padding:0 2mm 1mm;min-width:48mm;text-align:right}
+#pane-stock .dt i{font-style:normal;font-weight:500;font-size:7pt;color:var(--sub);margin-right:3mm;letter-spacing:.08em}
+#pane-stock .ttl{margin:4mm 0 5mm;padding-bottom:2mm;border-bottom:.5mm solid var(--ink)}
+#pane-stock .ttl small{display:block;font-size:7pt;letter-spacing:.22em;color:var(--blue);font-weight:700}
+#pane-stock .ttl b{font-size:26pt;font-weight:900;line-height:1.15}
+#pane-stock .ttl.s{margin:4mm 0 4mm;display:flex;align-items:baseline;gap:3mm}
+#pane-stock .ttl.s b{font-size:14pt}
+#pane-stock .ttl.s small{display:inline;letter-spacing:.05em;font-weight:500;color:var(--sub);font-size:8pt}
+#pane-stock .tb{border:.4mm solid var(--ink)}
+#pane-stock .tr{display:grid;height:10.5mm;border-bottom:.25mm solid var(--ink)}
+#pane-stock .tr:last-child{border-bottom:0}
+#pane-stock .tr>div{display:flex;align-items:center;padding:0 2.5mm;border-right:.25mm solid var(--ink);min-width:0;overflow:hidden;line-height:1.2}
+#pane-stock .tr>div:last-child{border-right:0}
+#pane-stock .tr.h{height:9mm;background:var(--tint);font-weight:700;font-size:9.5pt;border-bottom:.4mm solid var(--ink)}
+#pane-stock .tr.h>div{justify-content:center}
+#pane-stock .tr .n{justify-content:center;font-size:8pt;color:var(--sub)}
+#pane-stock .tr .m{font-size:10.5pt;font-weight:700;word-break:break-all}
+#pane-stock .tr .p{justify-content:center;font-size:9pt;font-weight:700;background:var(--pb,transparent);color:var(--pc,inherit)}
+#pane-stock .tr .c{justify-content:center;font-size:9.5pt;font-weight:700;background:var(--kb,transparent);color:var(--kc,inherit)}
+#pane-stock .tr .q{justify-content:center;font-size:12pt;font-weight:900}
+#pane-stock .tr .b{font-size:8.5pt}
+#pane-stock .ft{position:absolute;left:12mm;right:12mm;bottom:5mm;display:flex;justify-content:space-between;font-size:8pt;color:var(--sub)}
+@media (max-width:900px){#pane-stock .app{height:auto}
+#pane-stock .s-tabs{display:flex}
+#pane-stock .panes{display:block;padding:0 12px 16px}
+#pane-stock .ed{overflow:visible}
+#pane-stock .gh{top:0}
+#pane-stock .app[data-tab=edit] .pvw{display:none}
+#pane-stock .app[data-tab=view] .ed{display:none}
+#pane-stock .s-top{padding:10px 12px}}
+@media (max-width:700px){#pane-stock .gh{display:none}
+#pane-stock .rw{grid-template-columns:26px 1fr 1fr 1fr 32px;grid-template-areas:"n m m m x" ". p c q q" ". b b b b";gap:6px;padding:10px}
+#pane-stock .rw .no{grid-area:n}
+#pane-stock .rw .m{grid-area:m}
+#pane-stock .rw .cp{grid-area:p}
+#pane-stock .rw .cc{grid-area:c}
+#pane-stock .rw .q{grid-area:q}
+#pane-stock .rw .b{grid-area:b}
+#pane-stock .rw .x{grid-area:x}
+#pane-stock .rw input{font-size:16px;padding:10px 8px}
+#pane-stock .cy{padding:10px 2px;font-size:14px}
+#pane-stock .ar{position:sticky;bottom:0}
+#pane-stock .btns button{padding:8px 11px;font-size:13px}}
+@media print{#pane-stock{background:#fff}
+#pane-stock .app,#pane-stock .panes{display:block!important;height:auto!important;padding:0!important}
+#pane-stock .s-top,#pane-stock .s-tabs,#pane-stock .ed{display:none!important}
+#pane-stock .pvw{display:block!important;overflow:visible!important}
+#pane-stock .pv{width:auto!important;height:auto!important;overflow:visible}
+#pane-stock .pages{transform:none!important;gap:0}
+#pane-stock .sheet{box-shadow:none;break-after:page;break-inside:avoid}
+#pane-stock .sheet:last-child{break-after:auto}}
+
+/* ===== 재고확인표 검색 ===== */
+#pane-stock .sbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;height:50px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line)}
+#pane-stock .sbar input{flex:1;min-width:0;padding:8px 10px;border:1px solid #9aa6b6;border-radius:6px;font-size:14px;background:#fff}
+#pane-stock .sbar input:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+#pane-stock .scnt{font-size:12px;color:var(--sub);white-space:nowrap}
+#pane-stock .gh{top:50px}
+#pane-stock .none{padding:32px 10px;text-align:center;color:var(--sub);font-size:14px}
+@media (max-width:900px){#pane-stock .sbar{top:var(--hh,0px)}#pane-stock .gh{top:calc(var(--hh,0px) + 50px)}}
+@media (max-width:700px){#pane-stock .sbar input{font-size:16px}}
+@media print{#pane-stock .sbar,#pane-stock .none{display:none!important}}
+/* ===== 장비 이력카드 · 재고확인표 (원본 스타일을 탭 안에 가둠) ===== */
+#pane-hist,#pane-stock{display:block;border-radius:10px;font-size:16px;line-height:normal;color-scheme:light}
+@media (min-width:1001px){#pane-hist .app{height:calc(100vh - 140px);height:calc(100dvh - 140px);min-height:560px}}
+@media (min-width:901px){#pane-stock .app{height:calc(100vh - 140px);height:calc(100dvh - 140px);min-height:560px}}
+html{overflow-y:scroll;scrollbar-gutter:stable}
+.tab{display:inline-flex;flex-direction:column;align-items:center}
+.tab::after{content:attr(data-l);font-weight:700;height:0;overflow:hidden;visibility:hidden}
+.tab::before{content:attr(data-l);font-weight:500;height:0;overflow:hidden;visibility:hidden}
+.pane>*{min-width:0}
+body[data-wide] main{max-width:1500px}
+@page{size:A4;margin:0}
+@media print{
+.top,#toast,#sa-dlg{display:none!important}
+body{background:#fff}
+main{max-width:none!important;padding:0}
+#pane-hist,#pane-stock{border-radius:0;background:#fff}
+#pane-hist .app{height:1px;min-height:0}
+#pane-stock .app{height:auto;min-height:0}
+}
 </style>
 </head>
 <body>
@@ -121,7 +324,17 @@ canvas{display:block}
       <button class="tab" role="tab" id="tab-conv" aria-controls="pane-conv" aria-selected="true">이미지 변환</button>
       <button class="tab" role="tab" id="tab-edit" aria-controls="pane-edit" aria-selected="false" tabindex="-1">비트맵 에디터</button>
       <button class="tab" role="tab" id="tab-lft" aria-controls="pane-lft" aria-selected="false" tabindex="-1">LFT 폰트</button>
+      <button class="tab" role="tab" id="tab-hist" aria-controls="pane-hist" aria-selected="false" tabindex="-1">장비 이력카드</button>
+      <button class="tab" role="tab" id="tab-stock" aria-controls="pane-stock" aria-selected="false" tabindex="-1">재고확인표</button>
     </nav>
+    <button type="button" class="menu-btn" id="menu-btn" aria-haspopup="true" aria-expanded="false" aria-controls="mnav"><span id="menu-cur">이미지 변환</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
+  </div>
+  <div class="mnav" id="mnav" role="menu" aria-label="페이지 이동" hidden>
+    <button type="button" class="mi" role="menuitem" data-tab="conv" aria-current="page">이미지 변환</button>
+    <button type="button" class="mi" role="menuitem" data-tab="edit">비트맵 에디터</button>
+    <button type="button" class="mi" role="menuitem" data-tab="lft">LFT 폰트</button>
+    <button type="button" class="mi" role="menuitem" data-tab="hist">장비 이력카드</button>
+    <button type="button" class="mi" role="menuitem" data-tab="stock">재고확인표</button>
   </div>
 </div>
 
@@ -241,6 +454,45 @@ canvas{display:block}
     </div>
   </div>
 </section>
+
+<!-- ===== 장비 이력카드 ===== -->
+<section class="pane" id="pane-hist" role="tabpanel" aria-labelledby="tab-hist" hidden>
+<div class="app">
+<div class="ui">
+<h1>장비 이력카드 인쇄</h1>
+<div class="bar">
+<button class="main" id="h-pr">인쇄 (A4 · 4컷)</button>
+<button id="h-cp">1번 → 2~4번 복사</button>
+<button id="h-cl">전체 지우기</button>
+</div>
+<div class="mg">카드 바깥 여백 <input type="number" id="h-mg" value="6" min="3" max="15" step="0.5"> mm (4컷 모두 상하좌우 동일)</div>
+<form id="h-f" class="forms" onsubmit="return false"></form>
+</div>
+<div class="pvw" id="h-pvw"><div class="pv" id="h-pv"><div class="sheet" id="h-sheet"></div></div></div>
+</div>
+</section>
+
+<!-- ===== 재고확인표 ===== -->
+<section class="pane" id="pane-stock" role="tabpanel" aria-labelledby="tab-stock" hidden>
+<div class="app" id="s-app" data-tab="edit">
+<div class="s-top">
+<h1>재고확인표</h1>
+<label class="dtl">확인일자<input type="date" id="s-dt"></label>
+<div class="btns"><button id="s-df">기본자료</button><button id="s-cl">전체 지우기</button><button class="pri" id="s-pr">인쇄</button></div>
+</div>
+<div class="s-tabs" id="s-tabs"><button data-t="edit" class="on">입력</button><button data-t="view">미리보기</button></div>
+<div class="panes">
+<section class="ed" id="s-ed">
+<div class="sbar"><input type="search" id="s-q" placeholder="모델명·주성분·비고 검색" aria-label="재고 검색" autocomplete="off" spellcheck="false"><span class="scnt" id="s-cnt" role="status" aria-live="polite"></span></div>
+<div class="gh"><span>No</span><span>모델명</span><span>주성분</span><span>분류</span><span>재고수량</span><span>비고</span><span></span></div>
+<div id="s-rows"></div>
+<div class="none" id="s-none" hidden>검색 결과가 없습니다.</div>
+<div class="ar"><button class="add" id="s-add">+ 행 추가</button></div>
+</section>
+<section class="pvw" id="s-pvw"><div class="pv" id="s-pv"><div class="pages" id="s-pages"></div></div></section>
+</div>
+</div>
+</section>
 </main>
 
 <dialog id="sa-dlg" aria-labelledby="sa-title">
@@ -328,7 +580,7 @@ function bmpBlob(W,H,black){ // black(x,y) → true면 검정. 1비트 BMP (팔�
 }
 
 /* ---------- 탭 ---------- */
-const TABS=['conv','edit','lft'];
+const TABS=['conv','edit','lft','hist','stock'];
 function showTab(id,focus){
   TABS.forEach(t=>{
     const on=t===id;
@@ -337,17 +589,40 @@ function showTab(id,focus){
   });
   if(focus)$('tab-'+id).focus();
   if(id==='edit')Editor.onShow();
+  document.body.toggleAttribute('data-wide',id==='hist'||id==='stock');
+  $('menu-cur').textContent=$('tab-'+id).dataset.l||$('tab-'+id).textContent;
+  document.querySelectorAll('#mnav [data-tab]').forEach(b=>{if(b.dataset.tab===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  $('tab-'+id).scrollIntoView({block:'nearest',inline:'nearest'});
+  if(id==='hist'&&typeof Hist!=='undefined')requestAnimationFrame(()=>Hist.fit());
+  if(id==='stock'&&typeof Stock!=='undefined')requestAnimationFrame(()=>Stock.fit());
 }
 TABS.forEach((t,i)=>{
-  const b=$('tab-'+t);
+  const b=$('tab-'+t);b.dataset.l=b.textContent;
   b.onclick=()=>showTab(t);
   b.onkeydown=e=>{
     let n=-1;
-    if(e.key==='ArrowRight')n=(i+1)%3;else if(e.key==='ArrowLeft')n=(i+2)%3;
-    else if(e.key==='Home')n=0;else if(e.key==='End')n=2;
+    if(e.key==='ArrowRight')n=(i+1)%TABS.length;else if(e.key==='ArrowLeft')n=(i+TABS.length-1)%TABS.length;
+    else if(e.key==='Home')n=0;else if(e.key==='End')n=TABS.length-1;
     if(n>=0){e.preventDefault();showTab(TABS[n],true)}
   };
 });
+// 모바일 페이지 메뉴
+(()=>{
+  const btn=$('menu-btn'),nav=$('mnav'),items=[...nav.querySelectorAll('[data-tab]')];
+  const open=()=>{nav.hidden=false;btn.setAttribute('aria-expanded','true');(nav.querySelector('[aria-current]')||items[0]).focus()};
+  const close=f=>{if(nav.hidden)return;nav.hidden=true;btn.setAttribute('aria-expanded','false');if(f)btn.focus()};
+  btn.onclick=()=>nav.hidden?open():close();
+  items.forEach(b=>b.onclick=()=>{showTab(b.dataset.tab);close(true);window.scrollTo(0,0)});
+  nav.onkeydown=e=>{
+    const i=items.indexOf(document.activeElement),go=n=>{e.preventDefault();items[(n+items.length)%items.length].focus()};
+    if(e.key==='Escape'){e.preventDefault();close(true)}
+    else if(e.key==='ArrowDown')go(i+1);else if(e.key==='ArrowUp')go(i-1);
+    else if(e.key==='Home')go(0);else if(e.key==='End')go(items.length-1);
+  };
+  document.addEventListener('pointerdown',e=>{if(!nav.hidden&&!nav.contains(e.target)&&!btn.contains(e.target))close()});
+  nav.addEventListener('focusout',e=>{if(!nav.hidden&&e.relatedTarget&&!nav.contains(e.relatedTarget)&&e.relatedTarget!==btn)close()});
+  if(window.matchMedia){const mq=matchMedia('(min-width:861px)');if(mq.addEventListener)mq.addEventListener('change',e=>{if(e.matches)close()})}
+})();
 // 로고(점 4×5)
 (()=>{const p='1110 1001 1110 1001 1110'.replace(/ /g,'');$('logo').innerHTML=[...p].map(c=>'<i'+(c==='1'?' class="on"':'')+'></i>').join('')})();
 
@@ -731,6 +1006,224 @@ const Editor=(()=>{
   $('l-save').onclick=()=>saveFile(fname.replace(/(\.lft)?$/i,'_edit.lft'),fontBlob());
 
   $('l-saveas').onclick=()=>saveAs(fname.replace(/(\.lft)?$/i,'_edit.lft'),{lft:fontBlob});
+})();
+
+/* =====================================================
+   4. 장비 이력카드 (A4 4컷 인쇄)
+   ===================================================== */
+var Hist=(function(){
+var LB="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDE3MS42OSA2NS45OCIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij48ZyBpZD0iSGludGVyZ3J1bmQiPjxyZWN0IGZpbGw9Im5vbmUiIHg9Ii0xOC4wNSIgeT0iLTExLjE4IiB3aWR0aD0iMjA4LjE2IiBoZWlnaHQ9Ijg4LjYiLz48L2c+PGcgaWQ9IkViZW5lXzEiPjxwYXRoIGZpbGw9IiMxYTFhMTgiIGQ9Im00LjQ2LDIyLjM5aDQuMjVsLTMuNTksMTdoOS45OGwtLjY5LDMuMjdILjE4bDQuMjgtMjAuMjhaIi8+PHBhdGggZmlsbD0iIzFhMWExOCIgZD0ibTIyLjkyLDIyLjM5aDE0LjU1bC0uNjksMy4zMWgtMTAuM2wtMS4xLDUuMmg5LjEzbC0uNjksMy4yN2gtOS4xM2wtMS4xLDUuMjNoMTAuM2wtLjY5LDMuMjdoLTE0LjU1bDQuMjgtMjAuMjhaIi8+PHBhdGggZmlsbD0iIzFhMWExOCIgZD0ibTQ0LjE1LDIyLjM5aDQuMjVsLTQuMjgsMjAuMjhoLTQuMjVsNC4yOC0yMC4yOFoiLz48cGF0aCBmaWxsPSIjMWExYTE4IiBkPSJtNTUuNzcsMjIuMzloMTAuMjdjMS42MiwwLDIuODYuMzcsMy43MywxLjEuODcuNzQsMS4zMSwxLjc0LDEuMzEsMy4wMiwwLC4zOC0uMDUuODMtLjE2LDEuMzUtLjQ2LDIuMDgtMS41NCwzLjU1LTMuMjQsNC40MSwxLjUxLjUsMi4yNywxLjU1LDIuMjcsMy4xNSwwLC4zNi0uMDUuOC0uMTYsMS4zMi0uNDQsMS45Ny0xLjI4LDMuNDUtMi41Miw0LjQ0LTEuMjQuOTktMi45NSwxLjQ4LTUuMTMsMS40OGgtMTAuNjRsNC4yOC0yMC4yOFptNi4wMSwxNy4xNmMxLjA5LDAsMS45My0uMjMsMi41Mi0uNjguNTktLjQ1LDEtMS4yMiwxLjIzLTIuMzEuMDYtLjMxLjA5LS42LjA5LS44NSwwLS42My0uMjMtMS4wOS0uNjktMS4zOS0uNDYtLjI5LTEuMjEtLjQ0LTIuMjQtLjQ0aC01LjFsLTEuMiw1LjY3aDUuMzhabTEuNy04Ljc1Yy45OSwwLDEuNzUtLjIyLDIuMy0uNjYuNTUtLjQ0LjkxLTEuMDgsMS4xLTEuOTIuMDYtLjMxLjA5LS42MS4wOS0uODgsMC0uNjEtLjIxLTEuMDYtLjYzLTEuMzUtLjQyLS4yOS0xLjExLS40NC0yLjA4LS40NGgtNC45MWwtMS4xLDUuMjZoNS4yM1oiLz48cGF0aCBmaWxsPSIjMWExYTE4IiBkPSJtOTAuMzgsMjIuMzloMy42OGw2Ljc0LDEzLjUxLDIuODctMTMuNTFoNC4yNWwtNC4yOCwyMC4yOGgtMy42OGwtNi43NC0xMy41MS0yLjg3LDEzLjUxaC00LjI1bDQuMjgtMjAuMjhaIi8+PHBhdGggZmlsbD0iIzFhMWExOCIgZD0ibTExMi44NSw0MS4wN2MtMS40OC0xLjI4LTIuMjItMy4wOS0yLjIyLTUuNDIsMC0uOTIuMS0xLjg1LjMxLTIuNzcuNzEtMy40LDIuMTgtNi4wNSw0LjM5LTcuOTUsMi4yMS0xLjksNS4wNi0yLjg1LDguNTUtMi44NSwyLjMxLDAsNC4yOC4yOCw1LjkyLjg1bC0uNzksMy42NWMtMS41My0uNTktMy40LS44OC01LjYxLS44OHMtNC4wNy41OS01LjQsMS43OGMtMS4zMywxLjE5LTIuMjUsMi45OS0yLjc2LDUuNC0uMjEuOS0uMzEsMS43NS0uMzEsMi41NSwwLDEuMzQuMzksMi4zNCwxLjE4LDIuOTkuNzkuNjUsMi4wOC45OCwzLjg5Ljk4LDEuMzksMCwyLjA5LS4yMSwzLjM5LS42M2wxLjI2LTYuMzRoNC4yOWwtMS44Niw4LjgzYy0uOS41LTIuMDIuOTItMy4zNSwxLjI0LTEuMzMuMzMtMi44Ni40OS00LjU4LjQ5LTIuNzMsMC00LjgzLS42NC02LjMxLTEuOTJaIi8+PHBhdGggZmlsbD0iIzFhMWExOCIgZD0ibTEzNi41OCwyMi4zOWgxNC41NWwtLjY5LDMuMzFoLTEwLjNsLTEuMSw1LjJoOS4xM2wtLjY5LDMuMjdoLTkuMTNsLTEuMSw1LjIzaDEwLjNsLS42OSwzLjI3aC0xNC41NWw0LjI4LTIwLjI4WiIvPjxwYXRoIGZpbGw9IiMxYTFhMTgiIGQ9Im0xNTYuNjEsMjIuMzloOS43M2MxLjc4LDAsMy4xNS40NCw0LjExLDEuMzEuOTYuODcsMS40MywyLjA3LDEuNDMsMy42MSwwLC42NS0uMDcsMS4yOC0uMjIsMS44OS0uMjksMS4zOS0uODksMi41OC0xLjc5LDMuNTktLjksMS4wMS0yLjA1LDEuNy0zLjQzLDIuMDguMjUuMjcuNDUuNTcuNi44OC4xNS4zMS4yNy43NC4zOCwxLjI2bDEuMjYsNS42N2gtNC40MWwtMS4yNi01LjQ1Yy0uMTMtLjQ4LS4yOS0uODEtLjUtLjk5LS4yMS0uMTgtLjYtLjI3LTEuMTctLjI3aC0zLjM0bC0xLjQyLDYuNzFoLTQuMjVsNC4yOC0yMC4yOFptNi41MiwxMC4wNWMxLjE4LDAsMi4xMS0uMjYsMi44Mi0uNzcuNy0uNTEsMS4xNy0xLjM0LDEuNC0yLjQ3LjEtLjQyLjE2LS44Ni4xNi0xLjMyLDAtLjY5LS4yMS0xLjE5LS42My0xLjUtLjQyLS4zLTEuMTItLjQ2LTIuMTEtLjQ2aC00LjYzbC0xLjM5LDYuNTJoNC4zOFoiLz48cGF0aCBmaWxsPSIjZTQwMDJjIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Im03OS4xNSwxNWMxLjAyLTUuNDEsNy4zMi00LjEzLDYuMTUsMS4yNWwtMTIuNiw0OS40NWMtLjExLjQzLS43NS4zLS42OS0uMTNsNy4xNC01MC41N1oiLz48cGF0aCBmaWxsPSIjZTQwMDJjIiBkPSJtODQuMzMuMjZjMS45MiwwLDMuNDgsMS41NiwzLjQ4LDMuNDhzLTEuNTYsMy40OC0zLjQ4LDMuNDgtMy40OC0xLjU2LTMuNDgtMy40OCwxLjU2LTMuNDgsMy40OC0zLjQ4WiIvPjwvZz48bWV0YWRhdGE+PGMycGE6bWFuaWZlc3Q+QUFBV2dtcDFiV0lBQUFBZWFuVnRaR015Y0dFQUVRQVFnQUFBcWdBNG0zRURZekp3WVFBQUFCWmNhblZ0WWdBQUFFZHFkVzFrWXpKdFlRQVJBQkNBQUFDcUFEaWJjUU4xY200Nll6SndZVHBpWlRVMk1EZGxNaTAzTW1JeUxUUXhPR0l0T0RJd015MWhaV1UwWXpnM1l6TXlORE1BQUFBRGwycDFiV0lBQUFBcGFuVnRaR015WVhNQUVRQVFnQUFBcWdBNG0zRURZekp3WVM1aGMzTmxjblJwYjI1ekFBQUFBTHhxZFcxaUFBQUFSR3AxYldSalltOXlBQkVBRUlBQUFLb0FPSnR4RTJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTXdBQUFBQVlZekp6YUMrbXR6K1ZkMnJSdjNUOHZjUjF4REVBQUFCd1kySnZjcU5wWkdNNlptOXliV0YwYldsdFlXZGxMM04yWnl0NGJXeHFhVzV6ZEdGdVkyVkpSSGdzZUcxd09tbHBaRG93TnpRNU56QTRaQzB6TVRWbUxUUm1NR0V0T1RCbU9TMWlNR1JoTnpKaE1ESmpPREZzY21Wc1lYUnBiMjV6YUdsd2FIQmhjbVZ1ZEU5bUFBQUI0bXAxYldJQUFBQkJhblZ0WkdOaWIzSUFFUUFRZ0FBQXFnQTRtM0VUWXpKd1lTNWhZM1JwYjI1ekxuWXlBQUFBQUJoak1uTm90bWxNUklYM0pJKzdqcFZqMEZqS1JRQUFBWmxqWW05eW9tZGhZM1JwYjI1emdxSm1ZV04wYVc5dWEyTXljR0V1YjNCbGJtVmthbkJoY21GdFpYUmxjbk9oYTJsdVozSmxaR2xsYm5SemdhSmpkWEpzZUMxelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbWx1WjNKbFpHbGxiblF1ZGpOa2FHRnphRmdnb3pjZDZacHNqd04wY0FmTVF3dWMwN29jUHJWZkxhajkwd1p2ZXBJcmdscWtabUZqZEdsdmJuZ2RZMjl0TG1GdWRHaHliM0JwWXk1amJHRjFaR1V1Y0hKdmRtbGtaV1JxY0dGeVlXMWxkR1Z5YzZGNEgyTnZiUzVoYm5Sb2NtOXdhV011YjNKcFoybHVMV052Ym1acFpHVnVZMlZuZFc1cmJtOTNibXRrWlhOamNtbHdkR2x2Ym5obVEyeGhkV1JsSUhCeWIzWnBaR1ZrSUhSb2FYTWdabWxzWlNCaGRDQjBhR1VnY21WeGRXVnpkQ0J2WmlCaElIVnpaWElnWVc1a0lHMWhlU0JvWVhabElHTnlaV0YwWldRZ2IzSWdiVzlrYVdacFpXUWdkR2hsSUdacGJHVWdZMjl1ZEdWdWRITXViWE52Wm5SM1lYSmxRV2RsYm5TaFpHNWhiV1ZtUTJ4aGRXUmxjbUZzYkVGamRHbHZibk5KYm1Oc2RXUmxaUFVBQUFESWFuVnRZZ0FBQUVCcWRXMWtZMkp2Y2dBUkFCQ0FBQUNxQURpYmNSTmpNbkJoTG1oaGMyZ3VaR0YwWVFBQUFBQVlZekp6YU9Fc3Vpbld0c0RwNm5RNFJFeUVVWm9BQUFDQVkySnZjcVZqWVd4blpuTm9ZVEkxTm1Od1lXUk1BQUFBQUFBQUFBQUFBQUFBWkdoaGMyaFlJQldYcFpuN0kyMVV1L3ZJK2tLRFZtVFNVZ1pqZXRQYTRRbjVKdmJkSnV4WlpHNWhiV1Z1YW5WdFltWWdiV0Z1YVdabGMzUnFaWGhqYkhWemFXOXVjNEdpWlhOMFlYSjBHUW9qWm14bGJtZDBhQmtlQkFBQUFqNXFkVzFpQUFBQUoycDFiV1JqTW1Oc0FCRUFFSUFBQUtvQU9KdHhBMk15Y0dFdVkyeGhhVzB1ZGpJQUFBQUNEMk5pYjNLbFkyRnNaMlp6YUdFeU5UWnBjMmxuYm1GMGRYSmxlRTF6Wld4bUkycDFiV0ptUFM5ak1uQmhMM1Z5Ympwak1uQmhPbUpsTlRZd04yVXlMVGN5WWpJdE5ERTRZaTA0TWpBekxXRmxaVFJqT0Rkak16STBNeTlqTW5CaExuTnBaMjVoZEhWeVpXcHBibk4wWVc1alpVbEVlQ3g0YlhBNmFXbGtPbUZrWlRFek9EQmlMVGc1TXpRdE5HVmlaUzFpTVdFMUxUVmpNakU1WWpGaE9ERmlOWEpqY21WaGRHVmtYMkZ6YzJWeWRHbHZibk9Eb21OMWNteDRMWE5sYkdZamFuVnRZbVk5WXpKd1lTNWhjM05sY25ScGIyNXpMMk15Y0dFdWFXNW5jbVZrYVdWdWRDNTJNMlJvWVhOb1dDQ2pOeDNwbW15UEEzUndCOHhEQzV6VHVodyt0Vjh0cVAzVEJtOTZraXVDV3FKamRYSnNlQ3B6Wld4bUkycDFiV0ptUFdNeWNHRXVZWE56WlhKMGFXOXVjeTlqTW5CaExtRmpkR2x2Ym5NdWRqSmthR0Z6YUZnZ0VrQ1BEc1lUVzJkaG1IbUo5VmN5VXVVU0MzSXNMdzhJSC8xNVowUkZGZVNpWTNWeWJIZ3BjMlZzWmlOcWRXMWlaajFqTW5CaExtRnpjMlZ5ZEdsdmJuTXZZekp3WVM1b1lYTm9MbVJoZEdGa2FHRnphRmdnaThUS2ZUT1ZreFU0bythSHRCQUkwQWRWNHJsRHIvT1hINGFXUHFoV21STjBZMnhoYVcxZloyVnVaWEpoZEc5eVgybHVabStqWkc1aGJXVnZRVzUwYUhKdmNHbGpJRVpwYkdWelozWmxjbk5wYjI1bE1TNHdMakJyYzNCbFkxWmxjbk5wYjI1bE1pNDBMakFBQUJBNGFuVnRZZ0FBQUNocWRXMWtZekpqY3dBUkFCQ0FBQUNxQURpYmNRTmpNbkJoTG5OcFoyNWhkSFZ5WlFBQUFCQUlZMkp2Y3RLRVdRSVNvZ0VtR0NGWkFnb3dnZ0lHTUlJQmphQURBZ0VDQWhSQTVhQUs3c0k1MEw2NGcvb0dRZ1U5WjFVVEFEQUtCZ2dxaGtqT1BRUURBekJKTVJjd0ZRWURWUVFLRXc1QmJuUm9jbTl3YVdNc0lGQkNRekV1TUN3R0ExVUVBeE1sUVc1MGFISnZjR2xqSUVOdmJuUmxiblFnUTNKbFpHVnVkR2xoYkhNZ1VtOXZkQ0JEUVRBZUZ3MHlOakE0TURjeE9EUXpOVFphRncweU9EQTRNRFl4T1RRek5UWmFNRVF4RnpBVkJnTlZCQW9URGtGdWRHaHliM0JwWXl3Z1VFSkRNU2t3SndZRFZRUURFeUJCYm5Sb2NtOXdhV01nUTJ4aGRXUmxJRU52Ym5SbGJuUWdVMmxuYm1sdVp6QlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJKaDZDbXZMVUJnRkZOVTB2VUtsT1Z0RTZkamQxN0w1U3V3WDBMZW1GaXNCTTNka2QvM2N5anhGQTNRbzVTNDZmWDAvaWhZMFZaN21mYjlLRjcwM3Q1T2pXREJXTUE0R0ExVWREd0VCL3dRRUF3SUhnREFWQmdOVkhTVUVEakFNQmdvckJnRUVBWVBvWGdJQk1Bd0dBMVVkRXdFQi93UUNNQUF3SHdZRFZSMGpCQmd3Rm9BVXpsSGlCSUZPWkZzaitPUEV6NW8rbk1IWFhNSXdDZ1lJS29aSXpqMEVBd01EWndBd1pBSXdNWE1kRko0QmV0TExWWTdPUnVFOW5vcWJiQVpPWm4vYUFyWHlUd0ZBWmZLclB6eEYydlBvSk5mMStVQ2RnMVhHQWpCd1gxemQ5V0dxWWtxbUw1U0ZxdzFReVNqcjF6SmZwSk05KzFyZER3U1BMTU9QT2pLdWlYam9VL3BVVWVHOVJ3bWhZM0JoWkZrTm5nQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBUFpZUUpKRk9ISXdNNktwSkhIR3BjaDFueHZVaWsyZXRFTytVbFJPT1I0N2VxQmFBWU1OUkxKTmhvekRxSTZCKzZIMXBONmVOaU5YNjljU1A0SHJ6Zzg4dVNRPTwvYzJwYTptYW5pZmVzdD48L21ldGFkYXRhPjwvc3ZnPg==",DH="data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJMYXllcl8xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4PSIwcHgiIHk9IjBweCIgdmlld0JveD0iMCAwIDI0MCA2MCIgZW5hYmxlLWJhY2tncm91bmQ9Im5ldyAwIDAgMjQwIDYwIiB4bWw6c3BhY2U9InByZXNlcnZlIj4KPGc+Cgk8Zz4KCQk8Zz4KCQkJPHBhdGggZmlsbD0iIzQwNDA0MSIgZD0iTTk1Ljk5OCwzMy4wOTNINjIuNzV2LTMuOTU3aDE0LjIwMXYtMi44MTNINjUuMDEyVjE0LjMxNWgyOC44MDV2My45MTdINjkuODcxdjQuMThoMjQuMzF2My45MUg4MS44NDQKCQkJCXYyLjgxM2gxNC4xNTRWMzMuMDkzeiBNOTAuMTg5LDM2Ljg1OGMyLjY4NiwxLjAxLDQuMDM5LDIuNjI1LDQuMDM5LDQuODU5YzAsMi4yMjEtMS4zNTMsMy44NS00LjAzOSw0Ljg1OQoJCQkJYy0yLjY5OSwxLjAwOS02LjI4NiwxLjUyMS0xMC43OTUsMS41MjFjLTQuNTAyLDAtOC4xMS0wLjUxMi0xMC43ODktMS41MjFjLTIuNjkyLTEuMDEtNC4wMzgtMi42MzktNC4wMzgtNC44NTkKCQkJCWMwLTIuMjM0LDEuMzMzLTMuODUsNC4wMTEtNC44NTlzNi4yODYtMS41MjEsMTAuODE1LTEuNTIxQzgzLjkwNCwzNS4zMzgsODcuNDkxLDM1Ljg0OSw5MC4xODksMzYuODU4eiBNODYuMzMzLDQzLjY1NgoJCQkJYzEuNzgzLTAuNDA0LDIuNjc4LTEuMDYzLDIuNjc4LTEuOTM4cy0wLjg5NS0xLjUyMS0yLjY3OC0xLjkyNWMtMS43OTEtMC40MTctNC4wOTItMC42MzMtNi45MzktMC42MzNzLTUuMTYyLDAuMjE2LTYuOTY2LDAuNjMzCgkJCQljLTEuNzk3LDAuNDAzLTIuNjk5LDEuMDUtMi42OTksMS45MjVzMC45MDIsMS41MzQsMi42OTksMS45MzhjMS44MDQsMC40MDMsNC4xMTksMC42MDUsNi45NjYsMC42MDVTODQuNTQzLDQ0LjA2LDg2LjMzMyw0My42NTZ6CgkJCQkiLz4KCQk8L2c+CgkJPGc+CgkJCTxwYXRoIGZpbGw9IiM0MDQwNDEiIGQ9Ik05OC41MjgsMjEuODh2LTQuMzE0aDguNjY4di0zLjgyM2g1LjAzNHYzLjgyM2g4LjcwOXY0LjMxNEg5OC41Mjh6IE0xMjEuODgyLDQwLjEyOXY0LjQ5NgoJCQkJYy0xLjAyMiwwLjQzMS0yLjQyMiwwLjc2OC00LjE4NiwxLjAxYy0xLjc3MSwwLjIyOS0zLjcxNSwwLjM1LTUuODI5LDAuMzVIOTguNjYzdi00LjQ0MWg4LjU3NFYzNy4zNwoJCQkJYy0yLjIzNC0wLjMzNy0zLjk5OC0xLjA3Ny01LjI3Ni0yLjI0OGMtMS4yOTItMS4xNzEtMS45MzItMi42ODgtMS45MzItNC41MzNjMC0yLjIwMSwwLjg4Mi0zLjkyNCwyLjY1Mi01LjE2OQoJCQkJczQuMTM5LTEuODcxLDcuMS0xLjg3MWMyLjk2MSwwLDUuMzMxLDAuNjI2LDcuMTAxLDEuODcxYzEuNzYzLDEuMjQ1LDIuNjUxLDIuOTY4LDIuNjUxLDUuMTY5YzAsMS44NDQtMC42NjYsMy4zNjItMS45NzIsNC41NgoJCQkJYy0xLjMxOSwxLjE4NS0zLjEwOSwxLjkyNS01LjM4NCwyLjIyMXY0LjE3M0MxMTYuNTkyLDQxLjU0MywxMTkuODMsNDEuMDcxLDEyMS44ODIsNDAuMTI5eiBNMTA1Ljk5MiwzMi43NwoJCQkJYzAuODk1LDAuNTQ5LDIuMTQ3LDAuODE4LDMuNzg5LDAuODE4YzEuNjI5LDAsMi44OTQtMC4yNywzLjc4Mi0wLjgxOGMwLjg5Ni0wLjU0NSwxLjM0LTEuMjcxLDEuMzQtMi4xOAoJCQkJcy0wLjQ1MS0xLjYzNi0xLjM2Ny0yLjIwMWMtMC45MDItMC41NTItMi4xNTMtMC44MjgtMy43NTUtMC44MjhjLTEuNjAyLDAtMi44NiwwLjI3Ni0zLjc2OSwwLjgyOAoJCQkJYy0wLjkwMiwwLjU2NS0xLjM2LDEuMjkyLTEuMzYsMi4yMDFTMTA1LjA5NywzMi4yMjUsMTA1Ljk5MiwzMi43N3ogTTEyOS4xOTEsMzEuNzMzdjE2LjA5NmgtNC44OTlWMTQuMDUzaDQuODk5djEyLjg0OGg0LjI2CgkJCQl2NC44MzNIMTI5LjE5MXoiLz4KCQk8L2c+CgkJPGc+CgkJCTxwYXRoIGZpbGw9IiM0MDQwNDEiIGQ9Ik0xNDguNjAyLDI4LjY5OGwxMC4zODUsMTQuMzM5bC0zLjk5MSwyLjkwN2wtOC4wNjktMTEuNDQxYy0xLjMwNiwzLjU4LTIuOTYyLDYuMzY2LTQuOTY3LDguMzQ2CgkJCQljLTIuMDIsMS45NzktNC4zMDEsMy4wMTUtNi44NzIsMy4xMzZ2LTUuMTAyYzEuOTk5LTAuMjk2LDMuNzIyLTEuNjAyLDUuMTg5LTMuOTQzYzEuNDY3LTIuMzI5LDIuNTk4LTUuNDA4LDMuNDA1LTkuMjQ0CgkJCQljMC44MDEtMy44NSwxLjIxOC04LjE0NCwxLjI1Mi0xMi44OTVsNC45ODYsMC4xNzVDMTQ5LjkyLDE5LjgxNCwxNDkuNDc3LDI0LjM4NCwxNDguNjAyLDI4LjY5OHogTTE2NS45NzIsNDcuODI5aC00Ljg5OVYxNC4wNTMKCQkJCWg0Ljg5OVY0Ny44Mjl6Ii8+CgkJPC9nPgoJCTxnPgoJCQk8cGF0aCBmaWxsPSIjNDA0MDQxIiBkPSJNMjAzLjc0OSw0MS43MTh2NC42NTdoLTMzLjI0MXYtNC42NTdIMjAzLjc0OXogTTE3OS43ODIsMzIuODU3Yy0yLjczOSwxLjY4Ni01LjYsMi41NDctOC41ODgsMi41NzQKCQkJCXYtNC43NTVjMi4yNjIsMCw0LjQ0OS0wLjcyNyw2LjU0OS0yLjIwMWMyLjEtMS40NiwzLjg5LTMuNDU5LDUuMzc3LTUuOTc3YzEuNDc1LTIuNTI0LDIuNDUtNS4zMzEsMi45NDEtOC40MDZsNS4wMzQsMC44MzQKCQkJCWMtMC40OTEsMi42NzItMS4xOTgsNS4wMjEtMi4xMzQsNy4wNDZsMTQuMzc2LDkuNTc3bC0yLjYyNSw0LjAxNWwtMTMuOTMyLTkuNjQxQzE4NC44NTEsMjguODU5LDE4Mi41MjEsMzEuMTc1LDE3OS43ODIsMzIuODU3eiIKCQkJCS8+CgkJPC9nPgoJCTxnPgoJCQk8cGF0aCBmaWxsPSIjNDA0MDQxIiBkPSJNMjE5Ljc2LDMyLjc5Yy0xLjU3NSwwLjIwMi0zLjI1MSwwLjMwMy01LjAzNCwwLjMwM2gtNy4zOTZ2LTE4LjM4aDE0LjI4OHYzLjg2M2gtOS43MDV2My40MzNoOC44OTEKCQkJCXYzLjcwMmgtOC44OTF2My41MmgzLjEzYzMuNjg4LDAsNi41MjgtMC40MDMsOC41MjctMS4xOTF2My44N0MyMjIuNTkzLDMyLjI5MiwyMjEuMzM1LDMyLjU4OCwyMTkuNzYsMzIuNzl6IE0yMzguNzE5LDM1LjY4OAoJCQkJdjExLjg4NmgtMjkuNTI1VjM1LjY4OEgyMzguNzE5eiBNMjMzLjkxMyw0My42NTZ2LTMuOTk4aC0xOS45MjF2My45OThIMjMzLjkxM3ogTTIyMi41NzMsMjQuODY5di00LjM5NWgzLjM5OHYtNi4yNDZoNC41NzYKCQkJCXYxOS41MjFoLTQuNTc2di04Ljg4SDIyMi41NzN6IE0yMzguNzE5LDM0LjExMmgtNC42MzFWMTQuMDUzaDQuNjMxVjM0LjExMnoiLz4KCQk8L2c+Cgk8L2c+Cgk8Zz4KCQk8cGF0aCBmaWxsPSIjMDQ1MjlFIiBkPSJNNTYuMjM2LDMwLjY0M2MwLDE1LjE0LTEyLjI5LDI3LjQyOS0yNy40MzIsMjcuNDI5Yy0xNS4xNSwwLTI3LjQzMy0xMi4yODktMjcuNDMzLTI3LjQyOQoJCQljMC0xNS4xNDMsMTIuMjgzLTI3LjQzMiwyNy40MzMtMjcuNDMyQzQzLjk0NiwzLjIxMSw1Ni4yMzYsMTUuNSw1Ni4yMzYsMzAuNjQzeiIvPgoJPC9nPgoJPGc+CgkJPGc+CgkJCTxwYXRoIGZpbGw9IiNGRkZGRkYiIGQ9Ik0yMS44ODUsMjAuMTc4YzEuNzU3LDAuOTg5LDMuMTI5LDIuMzgyLDQuMDk5LDQuMTc5YzAuOTY5LDEuNzk3LDEuNDU0LDMuODk3LDEuNDU0LDYuMjc5CgkJCQljMCwyLjM5Ni0wLjQ4NSw0LjUtMS40NTQsNi4yOWMtMC45NjksMS44MDQtMi4zNDIsMy4xOS00LjA5OSw0LjE4N2MtMS43NjMsMC45OTYtMy43ODIsMS40OC02LjA1NywxLjQ4SDkuOTk5VjE4LjY5aDUuODI5CgkJCQlDMTguMTAzLDE4LjY5LDIwLjEyMiwxOS4xODIsMjEuODg1LDIwLjE3OHogTTIwLjYyLDM2LjA1MWMxLjI1MS0xLjMzMywxLjg4NC0zLjEyNiwxLjg4NC01LjQxNWMwLTIuMjc1LTAuNjMzLTQuMDcyLTEuODg0LTUuNDA0CgkJCQljLTEuMjUyLTEuMzMzLTIuOTM1LTEuOTk5LTUuMDQ4LTEuOTk5aC0wLjd2MTQuODIzaDAuN0MxNy42ODUsMzguMDU3LDE5LjM2OCwzNy4zODQsMjAuNjIsMzYuMDUxeiIvPgoJCTwvZz4KCQk8Zz4KCQkJPHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTQ5LjQ1Miw0Mi41OTNoLTQuODczdi05Ljc5NmgtOS41NXY5Ljc5NmgtNC44NjZWMTguNjloNC44NjZ2OS40MjloOS41NVYxOC42OWg0Ljg3M1Y0Mi41OTN6Ii8+CgkJPC9nPgoJPC9nPgo8L2c+Cjwvc3ZnPg==";
+var F=[["model","모델명","MODEL"],["serial","시리얼 번호","SERIAL NO."],["year","생산년도","YEAR"],["ink","잉크 번호","INK NO."],["solvent","솔벤트 번호","SOLVENT NO."]];
+var KEY="dhHistoryCard.v1",data;
+function esc(s){var d=document.createElement("div");d.textContent=s||"";return d.innerHTML}
+function empty(){var a=[];for(var i=0;i<4;i++)a.push({model:"",serial:"",year:"",ink:"",solvent:"",note:""});return a}
+try{data=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!data||data.length!==4)data=empty();
+var f=document.getElementById("h-f");
+function build(){
+var h="";
+for(var i=0;i<4;i++){
+h+='<fieldset><legend>카드 '+(i+1)+'</legend>'
++'<label class="w">모델명<input data-i="'+i+'" data-k="model"></label>'
++'<label>시리얼 번호<input data-i="'+i+'" data-k="serial"></label>'
++'<label>생산년도<input data-i="'+i+'" data-k="year"></label>'
++'<label>잉크 번호<input data-i="'+i+'" data-k="ink"></label>'
++'<label>솔벤트 번호<input data-i="'+i+'" data-k="solvent"></label>'
++'<label class="w">비고<textarea rows="2" data-i="'+i+'" data-k="note"></textarea></label></fieldset>';
+}
+f.innerHTML=h;
+}
+function fill(){
+f.querySelectorAll("[data-i]").forEach(function(el){el.value=data[el.dataset.i][el.dataset.k]||""});
+}
+function card(d){
+var r="";
+F.forEach(function(x){r+='<div class="r"><div class="l"><b>'+x[1]+'</b><i>'+x[2]+'</i></div><div class="v">'+esc(d[x[0]])+'</div></div>'});
+return '<div class="cell"><div class="hcard"><div class="logos"><img src="'+LB+'" alt="LEIBINGER"><img class="dh" src="'+DH+'" alt="동화시스템"></div>'
++'<div class="ttl"><small>EQUIPMENT HISTORY CARD</small><b>장비 이력카드</b></div>'
++'<div class="tb">'+r+'</div>'
++'<div class="nt"><div class="nh">비고<i>NOTES</i></div><div class="nb">'+esc(d.note)+'</div></div></div></div>';
+}
+function render(){
+var h="";
+data.forEach(function(d){h+=card(d)});
+h+='<i class="tk v1" style="top:0"></i><i class="tk v1" style="bottom:0"></i><i class="tk h1" style="left:0"></i><i class="tk h1" style="right:0"></i>';
+document.getElementById("h-sheet").innerHTML=h;
+try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
+}
+f.addEventListener("input",function(e){
+var t=e.target;
+if(t.dataset.i===undefined)return;
+data[t.dataset.i][t.dataset.k]=t.value;render();
+});
+document.getElementById("h-mg").addEventListener("input",function(){
+var v=parseFloat(this.value);
+if(v>=3&&v<=15)document.getElementById("pane-hist").style.setProperty("--hm",v+"mm");
+});
+document.getElementById("h-cp").onclick=function(){
+for(var i=1;i<4;i++){["model","year","ink","solvent","note"].forEach(function(k){data[i][k]=data[0][k]})}
+fill();render();
+};
+document.getElementById("h-cl").onclick=function(){
+if(confirm("입력한 내용을 모두 지울까요?")){data=empty();fill();render()}
+};
+document.getElementById("h-pr").onclick=function(){window.print()};
+function fit(){
+var pvw=document.getElementById("h-pvw"),pv=document.getElementById("h-pv"),sh=document.getElementById("h-sheet");
+var w=pvw.clientWidth,h=pvw.clientHeight,W=793.7,H=1122.5;
+var st=window.matchMedia("(max-width:1000px)").matches;
+var s=st?w/W:Math.min(w/W,h/H);
+if(!(s>0))return;
+sh.style.transform="scale("+s+")";pv.style.width=W*s+"px";pv.style.height=H*s+"px";
+}
+window.addEventListener("resize",fit);
+var raf=0;
+if(window.ResizeObserver)new ResizeObserver(function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(fit)}).observe(document.getElementById("h-pvw"));
+build();fill();render();fit();
+return{fit:fit};
+})();
+
+/* =====================================================
+   5. 재고확인표 (A4 인쇄)
+   ===================================================== */
+var Stock=(function(){
+var DH="data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJMYXllcl8xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4PSIwcHgiIHk9IjBweCIgdmlld0JveD0iMCAwIDI0MCA2MCIgZW5hYmxlLWJhY2tncm91bmQ9Im5ldyAwIDAgMjQwIDYwIiB4bWw6c3BhY2U9InByZXNlcnZlIj4KPGc+Cgk8Zz4KCQk8Zz4KCQkJPHBhdGggZmlsbD0iIzQwNDA0MSIgZD0iTTk1Ljk5OCwzMy4wOTNINjIuNzV2LTMuOTU3aDE0LjIwMXYtMi44MTNINjUuMDEyVjE0LjMxNWgyOC44MDV2My45MTdINjkuODcxdjQuMThoMjQuMzF2My45MUg4MS44NDQKCQkJCXYyLjgxM2gxNC4xNTRWMzMuMDkzeiBNOTAuMTg5LDM2Ljg1OGMyLjY4NiwxLjAxLDQuMDM5LDIuNjI1LDQuMDM5LDQuODU5YzAsMi4yMjEtMS4zNTMsMy44NS00LjAzOSw0Ljg1OQoJCQkJYy0yLjY5OSwxLjAwOS02LjI4NiwxLjUyMS0xMC43OTUsMS41MjFjLTQuNTAyLDAtOC4xMS0wLjUxMi0xMC43ODktMS41MjFjLTIuNjkyLTEuMDEtNC4wMzgtMi42MzktNC4wMzgtNC44NTkKCQkJCWMwLTIuMjM0LDEuMzMzLTMuODUsNC4wMTEtNC44NTlzNi4yODYtMS41MjEsMTAuODE1LTEuNTIxQzgzLjkwNCwzNS4zMzgsODcuNDkxLDM1Ljg0OSw5MC4xODksMzYuODU4eiBNODYuMzMzLDQzLjY1NgoJCQkJYzEuNzgzLTAuNDA0LDIuNjc4LTEuMDYzLDIuNjc4LTEuOTM4cy0wLjg5NS0xLjUyMS0yLjY3OC0xLjkyNWMtMS43OTEtMC40MTctNC4wOTItMC42MzMtNi45MzktMC42MzNzLTUuMTYyLDAuMjE2LTYuOTY2LDAuNjMzCgkJCQljLTEuNzk3LDAuNDAzLTIuNjk5LDEuMDUtMi42OTksMS45MjVzMC45MDIsMS41MzQsMi42OTksMS45MzhjMS44MDQsMC40MDMsNC4xMTksMC42MDUsNi45NjYsMC42MDVTODQuNTQzLDQ0LjA2LDg2LjMzMyw0My42NTZ6CgkJCQkiLz4KCQk8L2c+CgkJPGc+CgkJCTxwYXRoIGZpbGw9IiM0MDQwNDEiIGQ9Ik05OC41MjgsMjEuODh2LTQuMzE0aDguNjY4di0zLjgyM2g1LjAzNHYzLjgyM2g4LjcwOXY0LjMxNEg5OC41Mjh6IE0xMjEuODgyLDQwLjEyOXY0LjQ5NgoJCQkJYy0xLjAyMiwwLjQzMS0yLjQyMiwwLjc2OC00LjE4NiwxLjAxYy0xLjc3MSwwLjIyOS0zLjcxNSwwLjM1LTUuODI5LDAuMzVIOTguNjYzdi00LjQ0MWg4LjU3NFYzNy4zNwoJCQkJYy0yLjIzNC0wLjMzNy0zLjk5OC0xLjA3Ny01LjI3Ni0yLjI0OGMtMS4yOTItMS4xNzEtMS45MzItMi42ODgtMS45MzItNC41MzNjMC0yLjIwMSwwLjg4Mi0zLjkyNCwyLjY1Mi01LjE2OQoJCQkJczQuMTM5LTEuODcxLDcuMS0xLjg3MWMyLjk2MSwwLDUuMzMxLDAuNjI2LDcuMTAxLDEuODcxYzEuNzYzLDEuMjQ1LDIuNjUxLDIuOTY4LDIuNjUxLDUuMTY5YzAsMS44NDQtMC42NjYsMy4zNjItMS45NzIsNC41NgoJCQkJYy0xLjMxOSwxLjE4NS0zLjEwOSwxLjkyNS01LjM4NCwyLjIyMXY0LjE3M0MxMTYuNTkyLDQxLjU0MywxMTkuODMsNDEuMDcxLDEyMS44ODIsNDAuMTI5eiBNMTA1Ljk5MiwzMi43NwoJCQkJYzAuODk1LDAuNTQ5LDIuMTQ3LDAuODE4LDMuNzg5LDAuODE4YzEuNjI5LDAsMi44OTQtMC4yNywzLjc4Mi0wLjgxOGMwLjg5Ni0wLjU0NSwxLjM0LTEuMjcxLDEuMzQtMi4xOAoJCQkJcy0wLjQ1MS0xLjYzNi0xLjM2Ny0yLjIwMWMtMC45MDItMC41NTItMi4xNTMtMC44MjgtMy43NTUtMC44MjhjLTEuNjAyLDAtMi44NiwwLjI3Ni0zLjc2OSwwLjgyOAoJCQkJYy0wLjkwMiwwLjU2NS0xLjM2LDEuMjkyLTEuMzYsMi4yMDFTMTA1LjA5NywzMi4yMjUsMTA1Ljk5MiwzMi43N3ogTTEyOS4xOTEsMzEuNzMzdjE2LjA5NmgtNC44OTlWMTQuMDUzaDQuODk5djEyLjg0OGg0LjI2CgkJCQl2NC44MzNIMTI5LjE5MXoiLz4KCQk8L2c+CgkJPGc+CgkJCTxwYXRoIGZpbGw9IiM0MDQwNDEiIGQ9Ik0xNDguNjAyLDI4LjY5OGwxMC4zODUsMTQuMzM5bC0zLjk5MSwyLjkwN2wtOC4wNjktMTEuNDQxYy0xLjMwNiwzLjU4LTIuOTYyLDYuMzY2LTQuOTY3LDguMzQ2CgkJCQljLTIuMDIsMS45NzktNC4zMDEsMy4wMTUtNi44NzIsMy4xMzZ2LTUuMTAyYzEuOTk5LTAuMjk2LDMuNzIyLTEuNjAyLDUuMTg5LTMuOTQzYzEuNDY3LTIuMzI5LDIuNTk4LTUuNDA4LDMuNDA1LTkuMjQ0CgkJCQljMC44MDEtMy44NSwxLjIxOC04LjE0NCwxLjI1Mi0xMi44OTVsNC45ODYsMC4xNzVDMTQ5LjkyLDE5LjgxNCwxNDkuNDc3LDI0LjM4NCwxNDguNjAyLDI4LjY5OHogTTE2NS45NzIsNDcuODI5aC00Ljg5OVYxNC4wNTMKCQkJCWg0Ljg5OVY0Ny44Mjl6Ii8+CgkJPC9nPgoJCTxnPgoJCQk8cGF0aCBmaWxsPSIjNDA0MDQxIiBkPSJNMjAzLjc0OSw0MS43MTh2NC42NTdoLTMzLjI0MXYtNC42NTdIMjAzLjc0OXogTTE3OS43ODIsMzIuODU3Yy0yLjczOSwxLjY4Ni01LjYsMi41NDctOC41ODgsMi41NzQKCQkJCXYtNC43NTVjMi4yNjIsMCw0LjQ0OS0wLjcyNyw2LjU0OS0yLjIwMWMyLjEtMS40NiwzLjg5LTMuNDU5LDUuMzc3LTUuOTc3YzEuNDc1LTIuNTI0LDIuNDUtNS4zMzEsMi45NDEtOC40MDZsNS4wMzQsMC44MzQKCQkJCWMtMC40OTEsMi42NzItMS4xOTgsNS4wMjEtMi4xMzQsNy4wNDZsMTQuMzc2LDkuNTc3bC0yLjYyNSw0LjAxNWwtMTMuOTMyLTkuNjQxQzE4NC44NTEsMjguODU5LDE4Mi41MjEsMzEuMTc1LDE3OS43ODIsMzIuODU3eiIKCQkJCS8+CgkJPC9nPgoJCTxnPgoJCQk8cGF0aCBmaWxsPSIjNDA0MDQxIiBkPSJNMjE5Ljc2LDMyLjc5Yy0xLjU3NSwwLjIwMi0zLjI1MSwwLjMwMy01LjAzNCwwLjMwM2gtNy4zOTZ2LTE4LjM4aDE0LjI4OHYzLjg2M2gtOS43MDV2My40MzNoOC44OTEKCQkJCXYzLjcwMmgtOC44OTF2My41MmgzLjEzYzMuNjg4LDAsNi41MjgtMC40MDMsOC41MjctMS4xOTF2My44N0MyMjIuNTkzLDMyLjI5MiwyMjEuMzM1LDMyLjU4OCwyMTkuNzYsMzIuNzl6IE0yMzguNzE5LDM1LjY4OAoJCQkJdjExLjg4NmgtMjkuNTI1VjM1LjY4OEgyMzguNzE5eiBNMjMzLjkxMyw0My42NTZ2LTMuOTk4aC0xOS45MjF2My45OThIMjMzLjkxM3ogTTIyMi41NzMsMjQuODY5di00LjM5NWgzLjM5OHYtNi4yNDZoNC41NzYKCQkJCXYxOS41MjFoLTQuNTc2di04Ljg4SDIyMi41NzN6IE0yMzguNzE5LDM0LjExMmgtNC42MzFWMTQuMDUzaDQuNjMxVjM0LjExMnoiLz4KCQk8L2c+Cgk8L2c+Cgk8Zz4KCQk8cGF0aCBmaWxsPSIjMDQ1MjlFIiBkPSJNNTYuMjM2LDMwLjY0M2MwLDE1LjE0LTEyLjI5LDI3LjQyOS0yNy40MzIsMjcuNDI5Yy0xNS4xNSwwLTI3LjQzMy0xMi4yODktMjcuNDMzLTI3LjQyOQoJCQljMC0xNS4xNDMsMTIuMjgzLTI3LjQzMiwyNy40MzMtMjcuNDMyQzQzLjk0NiwzLjIxMSw1Ni4yMzYsMTUuNSw1Ni4yMzYsMzAuNjQzeiIvPgoJPC9nPgoJPGc+CgkJPGc+CgkJCTxwYXRoIGZpbGw9IiNGRkZGRkYiIGQ9Ik0yMS44ODUsMjAuMTc4YzEuNzU3LDAuOTg5LDMuMTI5LDIuMzgyLDQuMDk5LDQuMTc5YzAuOTY5LDEuNzk3LDEuNDU0LDMuODk3LDEuNDU0LDYuMjc5CgkJCQljMCwyLjM5Ni0wLjQ4NSw0LjUtMS40NTQsNi4yOWMtMC45NjksMS44MDQtMi4zNDIsMy4xOS00LjA5OSw0LjE4N2MtMS43NjMsMC45OTYtMy43ODIsMS40OC02LjA1NywxLjQ4SDkuOTk5VjE4LjY5aDUuODI5CgkJCQlDMTguMTAzLDE4LjY5LDIwLjEyMiwxOS4xODIsMjEuODg1LDIwLjE3OHogTTIwLjYyLDM2LjA1MWMxLjI1MS0xLjMzMywxLjg4NC0zLjEyNiwxLjg4NC01LjQxNWMwLTIuMjc1LTAuNjMzLTQuMDcyLTEuODg0LTUuNDA0CgkJCQljLTEuMjUyLTEuMzMzLTIuOTM1LTEuOTk5LTUuMDQ4LTEuOTk5aC0wLjd2MTQuODIzaDAuN0MxNy42ODUsMzguMDU3LDE5LjM2OCwzNy4zODQsMjAuNjIsMzYuMDUxeiIvPgoJCTwvZz4KCQk8Zz4KCQkJPHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTQ5LjQ1Miw0Mi41OTNoLTQuODczdi05Ljc5NmgtOS41NXY5Ljc5NmgtNC44NjZWMTguNjloNC44NjZ2OS40MjloOS41NVYxOC42OWg0Ljg3M1Y0Mi41OTN6Ii8+CgkJPC9nPgoJPC9nPgo8L2c+Cjwvc3ZnPg==",CATS=["잉크","솔벤트","세척제","부품"],COMPS=["","MEK","아세톤","에탄올","기타"],P1=19,PN=20,KEY="dhInventory.v3";
+var GROUPS=[
+["Leibinger Black Ink",["134잉크","115잉크","107잉크","030잉크","101잉크","139잉크"]],
+["Leibinger White Ink",["106잉크","104잉크"]],
+["Leibinger Solvent",["133솔벤트","070솔벤트","030솔벤트","114솔벤트","107솔벤트"]],
+["Videojet ink",["V490잉크","V411잉크"]],
+["Videojet Solvent",["V708솔벤트","V720솔벤트","V7210솔벤트","V706솔벤트"]],
+["도야지 전용",["D도야지잉크","D도야지솔벤트"]],
+["QM7500 탱크 전용",["HS111(OKF)","P-ink(매일)"]],
+["QM7500 카트리지",["QM20943 잉크","QM20947 잉크","makeup"]],
+["세척용",["SL9900A","SL9900M","030EMG"],"세척제"]
+];
+function guess(n,g){if(g)return g;if(/솔벤트|solvent/i.test(n))return"솔벤트";if(/잉크|ink/i.test(n))return"잉크";return""}
+var CM={"134잉크":"MEK","115잉크":"아세톤","107잉크":"MEK","030잉크":"MEK","101잉크":"MEK","139잉크":"MEK","106잉크":"MEK","104잉크":"MEK","133솔벤트":"MEK","070솔벤트":"MEK","030솔벤트":"MEK","114솔벤트":"아세톤","107솔벤트":"MEK","V490잉크":"MEK","V411잉크":"MEK","V708솔벤트":"MEK","V720솔벤트":"아세톤","V7210솔벤트":"아세톤","V706솔벤트":"MEK","D도야지잉크":"아세톤","D도야지솔벤트":"아세톤","HS111(OKF)":"기타","P-ink(매일)":"기타","QM20943 잉크":"기타","QM20947 잉크":"기타","makeup":"기타","SL9900A":"아세톤","SL9900M":"MEK","030EMG":"MEK"};
+function defaults(){var a=[];GROUPS.forEach(function(g){g[1].forEach(function(n){a.push({model:n,comp:CM[n]||"",cat:guess(n,g[2]),qty:"0",note:""})})});return a}
+function $(i){return document.getElementById(i)}
+function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
+function escA(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+var st={date:"",items:null};
+try{var t=JSON.parse(localStorage.getItem(KEY));if(t&&t.items)st=t}catch(e){}
+if(!st.items)st.items=defaults();
+if(!st.date)st.date=today();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function cyc(list,v){var i=list.indexOf(v);return list[(i+1)%list.length]}
+function pc(c){var i=COMPS.indexOf(c);return i>0?'p'+i:''}
+function kc(c){var i=CATS.indexOf(c);return i<0?'':'k'+i}
+function rowHtml(i,it){
+return '<div class="rw '+kc(it.cat)+'" data-i="'+i+'"><span class="no">'+(i+1)+'</span>'
++'<input class="m" data-k="model" value="'+escA(it.model)+'" placeholder="모델명"'+(it.model?' readonly title="클릭하면 수정 확인창이 나타납니다"':'')+'>'
++'<button type="button" class="cy cp '+pc(it.comp)+(it.comp?'':' e')+'" data-c="comp">'+esc(it.comp||"주성분")+'</button>'
++'<button type="button" class="cy cc '+kc(it.cat)+(it.cat?'':' e')+'" data-c="cat">'+esc(it.cat||"분류")+'</button>'
++'<input class="q" data-k="qty" type="number" inputmode="numeric" min="0" step="1" value="'+escA(it.qty)+'" placeholder="수량">'
++'<input class="b" data-k="note" value="'+escA(it.note)+'" placeholder="비고">'
++'<button type="button" class="x" data-x="1" title="삭제">✕</button></div>';
+}
+function norm(s){return String(s==null?"":s).toLowerCase().replace(/\s+/g,"")}
+function filter(){
+var terms=$("s-q").value.trim().split(/\s+/).map(norm).filter(Boolean),rs=$("s-rows").children,shown=0;
+for(var i=0;i<rs.length;i++){
+var it=st.items[+rs[i].dataset.i],hay=[it.model,it.comp,it.cat,it.note].map(norm).join("\u0001");
+var ok=terms.every(function(t){return hay.indexOf(t)>=0});
+rs[i].hidden=!ok;if(ok)shown++;
+}
+$("s-cnt").textContent=terms.length?shown+" / "+st.items.length+"개":"전체 "+st.items.length+"개";
+$("s-none").hidden=!(terms.length&&!shown);
+}
+function rows(){$("s-rows").innerHTML=st.items.map(function(it,i){return rowHtml(i,it)}).join("");filter()}
+function pcount(){var l=st.items.length;return l<=P1?1:1+Math.ceil((l-P1)/PN)}
+function pages(){
+var n=pcount(),h="",hc=st.items.some(function(i){return i.comp});
+var cols=hc?"12mm 46mm 22mm 22mm 22mm 1fr":"12mm 62mm 24mm 26mm 1fr";
+for(var p=0;p<n;p++){
+var a=p?P1+(p-1)*PN:0,b=Math.min(st.items.length,a+(p?PN:P1));
+var r='<div class="tr h" style="grid-template-columns:'+cols+'"><div>No</div><div>모델명</div>'+(hc?'<div>주성분</div>':'')+'<div>분류</div><div>재고수량</div><div>비고</div></div>';
+for(var i=a;i<b;i++){var it=st.items[i];
+r+='<div class="tr" style="grid-template-columns:'+cols+'"><div class="n">'+(i+1)+'</div><div class="m">'+esc(it.model)+'</div>'+(hc?'<div class="p '+pc(it.comp)+'">'+esc(it.comp)+'</div>':'')+'<div class="c '+kc(it.cat)+'">'+esc(it.cat)+'</div><div class="q">'+esc(it.qty)+'</div><div class="b">'+esc(it.note)+'</div></div>';
+}
+var tt=p?'<div class="ttl s"><b>재고확인표</b><small>(계속)</small></div>':'<div class="ttl"><small>INVENTORY CHECK SHEET</small><b>재고확인표</b></div>';
+h+='<div class="sheet"><div class="stop"></div><div class="hd1"><img src="'+DH+'" alt="동화시스템"><div class="dt"><i>확인일자</i>'+esc(st.date)+'</div></div>'+tt+'<div class="tb">'+r+'</div><div class="ft"><span>동화시스템</span><span>'+(p+1)+' / '+n+'</span></div></div>';
+}
+$("s-pages").innerHTML=h;fit();
+}
+function hh(){var t=document.querySelector(".top");if(t)$("pane-stock").style.setProperty("--hh",t.offsetHeight+"px")}
+function fit(){
+hh();
+var w=$("s-pvw").clientWidth,W=793.7,H=1088.5;
+if(w<=0)return;
+var s=Math.min(w/W,1.25),n=pcount();
+$("s-pages").style.transform="scale("+s+")";
+$("s-pv").style.width=W*s+"px";
+$("s-pv").style.height=(n*H+(n-1)*16)*s+"px";
+}
+var R=$("s-rows");
+R.addEventListener("input",function(e){
+var k=e.target.dataset.k;if(!k)return;
+st.items[+e.target.closest(".rw").dataset.i][k]=e.target.value;pages();save();
+});
+R.addEventListener("click",function(e){
+var rw=e.target.closest(".rw");if(!rw)return;
+var i=+rw.dataset.i,it=st.items[i],t=e.target;
+if(t.classList.contains("m")&&t.readOnly){
+if(confirm('모델명을 수정할까요?\n\n현재: '+it.model)){t.readOnly=false;t.focus();t.select()}
+return;
+}
+var b=t.closest("button");if(!b)return;
+if(b.dataset.c==="comp"){
+var nc=cyc(COMPS,it.comp||"");
+if(!confirm('주성분을 "'+(it.comp||"없음")+'" → "'+(nc||"없음")+'"(으)로 변경할까요?'))return;
+it.comp=nc;b.textContent=nc||"주성분";b.className="cy cp "+pc(nc)+(nc?"":" e");pages();save();
+}else if(b.dataset.c==="cat"){
+var nk=cyc(CATS,it.cat||"");
+if(!confirm('분류를 "'+(it.cat||"없음")+'" → "'+nk+'"(으)로 변경할까요?'))return;
+it.cat=nk;b.textContent=nk;b.className="cy cc "+kc(nk);rw.className="rw "+kc(nk);pages();save();
+}else if(b.dataset.x){
+if(it.model&&!confirm('"'+it.model+'" 행을 삭제할까요?'))return;
+st.items.splice(i,1);rows();pages();save();
+}
+});
+R.addEventListener("focusout",function(e){
+var el=e.target;
+if(!el.classList||!el.classList.contains("m"))return;
+setTimeout(function(){if(document.activeElement!==el&&el.value)el.readOnly=true},0);
+});
+R.addEventListener("keydown",function(e){
+if(e.key!=="Enter"||!e.target.dataset.k)return;
+e.preventDefault();
+var i=+e.target.closest(".rw").dataset.i,nx=null,j=i+1;
+while(j<st.items.length){var rr=R.querySelector('.rw[data-i="'+j+'"]');if(rr&&!rr.hidden){nx=rr.querySelector('[data-k="'+e.target.dataset.k+'"]');break}j++}
+if(nx){nx.focus();if(nx.select)nx.select()}else e.target.blur();
+});
+$("s-q").addEventListener("input",filter);
+$("s-q").addEventListener("keydown",function(e){if(e.key==="Escape"&&this.value){this.value="";filter()}});
+$("s-add").onclick=function(){
+if($("s-q").value){$("s-q").value="";filter()}
+var l=st.items[st.items.length-1];
+st.items.push({model:"",comp:"",cat:l?l.cat:CATS[0],qty:"",note:""});
+rows();pages();save();
+var ed=$("s-ed");ed.scrollTop=ed.scrollHeight;
+var f=R.querySelector('.rw:last-child .m');if(f)f.focus();
+};
+$("s-df").onclick=function(){if(confirm("현재 목록을 지우고 기본자료로 되돌릴까요?")){st.items=defaults();rows();pages();save()}};
+$("s-cl").onclick=function(){if(confirm("입력한 품목을 모두 지울까요?")){st.items=[];rows();pages();save()}};
+$("s-pr").onclick=function(){window.print()};
+$("s-dt").value=st.date;
+$("s-dt").addEventListener("input",function(){st.date=this.value;pages();save()});
+$("s-tabs").addEventListener("click",function(e){
+var t=e.target.dataset.t;if(!t)return;
+$("s-app").dataset.tab=t;
+[].forEach.call($("s-tabs").children,function(b){b.classList.toggle("on",b.dataset.t===t)});
+fit();window.scrollTo(0,0);
+});
+window.addEventListener("resize",fit);
+var raf=0;
+if(window.ResizeObserver)new ResizeObserver(function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(fit)}).observe($("s-pvw"));
+rows();pages();
+return{fit:fit};
 })();
 </script>
 </body>
